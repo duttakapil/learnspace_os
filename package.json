@@ -1,0 +1,11 @@
+{
+  "name": "learnspace-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local mastery-oriented learning OS for self-directed study.",
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test"
+  }
+}

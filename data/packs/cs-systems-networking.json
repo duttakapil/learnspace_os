@@ -1,0 +1,164 @@
+{
+  "id": "cs-systems-networking",
+  "title": "Systems and Networking",
+  "description": "A hands-on path through OS concepts, concurrency, memory, networking, and protocol reasoning.",
+  "domainId": "computer-science",
+  "domainTitle": "Computer Science",
+  "level": "Intermediate",
+  "order": 30,
+  "sourceModel": "Derived from Teach Yourself Computer Science and open systems courses.",
+  "defaultGoalMinutes": 65,
+  "subjects": [
+    {
+      "id": "systems-networking",
+      "title": "Systems and Networking",
+      "topics": [
+        {
+          "id": "processes-and-memory",
+          "title": "Processes and memory",
+          "summary": "Reason about process abstraction, virtual memory, address spaces, system calls, and isolation.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Explain what a process abstracts.",
+            "Describe why virtual memory helps isolation and programmability."
+          ],
+          "exercisePrompt": "Trace a simple program from exec to page fault to system call and back.",
+          "problems": [
+            {
+              "id": "process-memory-1",
+              "prompt": "What is the private memory view given to a process called?",
+              "hint": "It is an address ____.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "address space"
+                ]
+              },
+              "explanation": "A process sees an address space."
+            },
+            {
+              "id": "process-syscall-1",
+              "prompt": "What mechanism lets user code request OS service?",
+              "hint": "It crosses into the kernel.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "system call"
+                ]
+              },
+              "explanation": "A system call requests OS service from user code."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Operating Systems: Three Easy Pieces",
+              "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+              "type": "textbook",
+              "why": "Free operating systems text organized around virtualization, concurrency, and persistence."
+            }
+          ]
+        },
+        {
+          "id": "concurrency-and-synchronization",
+          "title": "Concurrency and synchronization",
+          "summary": "Understand threads, races, locks, condition variables, deadlock, and reasoning under interleavings.",
+          "durationMinutes": 50,
+          "difficulty": 4,
+          "prerequisites": [
+            "processes-and-memory"
+          ],
+          "retrievalPrompts": [
+            "Explain a race condition with a concrete interleaving.",
+            "Describe mutual exclusion and why locks are hard to use correctly."
+          ],
+          "exercisePrompt": "Find a race in a tiny counter program and repair it with a lock.",
+          "problems": [
+            {
+              "id": "concurrency-race-1",
+              "prompt": "A bug where behavior depends on unpredictable thread timing is called a race ____.",
+              "hint": "The second word starts with c.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "condition"
+                ]
+              },
+              "explanation": "That bug is a race condition."
+            },
+            {
+              "id": "concurrency-deadlock-1",
+              "prompt": "When threads wait forever for each other to release resources, this is called ____.",
+              "hint": "It is a liveness failure.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "deadlock"
+                ]
+              },
+              "explanation": "Deadlock occurs when work cannot progress because of circular waiting."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Operating Systems: Three Easy Pieces",
+              "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+              "type": "textbook",
+              "why": "Strong concurrency chapters with exercises."
+            }
+          ]
+        },
+        {
+          "id": "network-protocols",
+          "title": "Network protocols",
+          "summary": "Trace DNS, TCP, IP, HTTP, congestion control, reliability, and layering through real requests.",
+          "durationMinutes": 50,
+          "difficulty": 4,
+          "prerequisites": [
+            "processes-and-memory"
+          ],
+          "retrievalPrompts": [
+            "Explain the difference between network and transport layers.",
+            "Trace a browser request from URL to response bytes."
+          ],
+          "exercisePrompt": "Use a packet trace or diagram to explain DNS lookup, TCP setup, HTTP request, and response.",
+          "problems": [
+            {
+              "id": "network-layering-1",
+              "prompt": "Which protocol provides best-effort packet delivery across networks: IP or TCP?",
+              "hint": "TCP sits above it.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "ip"
+                ]
+              },
+              "explanation": "IP provides best-effort packet delivery."
+            },
+            {
+              "id": "network-http-1",
+              "prompt": "HTTP is usually considered an application-layer protocol. True or false?",
+              "hint": "It sits above transport protocols like TCP.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "true"
+                ]
+              },
+              "explanation": "HTTP is an application-layer protocol."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Stanford CS144",
+              "url": "https://www.scs.stanford.edu/09au-cs144/",
+              "type": "course",
+              "why": "Systems-oriented networking course with implementation work."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

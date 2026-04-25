@@ -1,0 +1,170 @@
+{
+  "id": "math-precalculus-fluency",
+  "title": "Precalculus Fluency",
+  "description": "Functions, graphs, transformations, trig, exponentials, and logarithms as preparation for calculus.",
+  "domainId": "math",
+  "domainTitle": "Mathematics",
+  "level": "Intermediate",
+  "order": 20,
+  "sourceModel": "Academy-style mastery path inspired by Math Academy's public pedagogy; content uses open resources.",
+  "defaultGoalMinutes": 55,
+  "subjects": [
+    {
+      "id": "functions",
+      "title": "Functions",
+      "topics": [
+        {
+          "id": "function-transformations",
+          "title": "Function transformations",
+          "summary": "Predict shifts, stretches, reflections, and compositions from the symbolic form of a function.",
+          "durationMinutes": 35,
+          "difficulty": 2,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Explain what f(x - h) + k does to the graph of f(x).",
+            "Describe the difference between vertical and horizontal scaling."
+          ],
+          "exercisePrompt": "Sketch y = -2(x - 3)^2 + 1 from transformations of y = x^2.",
+          "problems": [
+            {
+              "id": "transform-shift-1",
+              "prompt": "For g(x) = f(x - 4), does the graph shift left or right?",
+              "hint": "Horizontal shifts move opposite the sign inside the input.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "right"
+                ]
+              },
+              "explanation": "f(x - 4) shifts the graph right by 4."
+            },
+            {
+              "id": "transform-vertex-1",
+              "prompt": "What is the vertex of y = (x - 3)^2 + 2? Answer as (a,b).",
+              "hint": "Use vertex form y = (x - h)^2 + k.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "(3,2)",
+                  "3,2",
+                  "(3, 2)"
+                ]
+              },
+              "explanation": "The vertex is (3, 2)."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Precalculus 2e",
+              "url": "https://openstax.org/books/precalculus-2e/pages/preface",
+              "type": "textbook",
+              "why": "Free structured coverage of functions, graphs, and transformations."
+            }
+          ]
+        },
+        {
+          "id": "exponentials-and-logarithms",
+          "title": "Exponentials and logarithms",
+          "summary": "Treat logarithms as inverse functions and use exponential models fluently.",
+          "durationMinutes": 35,
+          "difficulty": 2,
+          "prerequisites": [
+            "function-transformations"
+          ],
+          "retrievalPrompts": [
+            "Explain why log_b(x) answers an exponent question.",
+            "State two logarithm rules and when they are valid."
+          ],
+          "exercisePrompt": "Solve a small exponential equation and explain each inverse step.",
+          "problems": [
+            {
+              "id": "logs-inverse-1",
+              "prompt": "If 2^x = 8, what is x?",
+              "hint": "Ask what power of 2 gives 8.",
+              "validator": {
+                "type": "number",
+                "value": 3,
+                "tolerance": 0
+              },
+              "explanation": "2^3 = 8, so x = 3."
+            },
+            {
+              "id": "logs-product-1",
+              "prompt": "Complete the rule: log(ab) = log(a) + ____.",
+              "hint": "The product becomes a sum of logs.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "log(b)",
+                  "log b"
+                ]
+              },
+              "explanation": "log(ab) = log(a) + log(b), for positive a and b."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Precalculus 2e",
+              "url": "https://openstax.org/books/precalculus-2e/pages/preface",
+              "type": "textbook",
+              "why": "Reliable open treatment of exponentials and logarithms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trigonometry",
+      "title": "Trigonometry",
+      "topics": [
+        {
+          "id": "trig-identities-and-models",
+          "title": "Trigonometric identities and models",
+          "summary": "Use identities, periodicity, and unit-circle reasoning to model repeating behavior.",
+          "durationMinutes": 40,
+          "difficulty": 3,
+          "prerequisites": [
+            "function-transformations"
+          ],
+          "retrievalPrompts": [
+            "Derive sin^2(x) + cos^2(x) = 1 from the unit circle.",
+            "Explain amplitude, period, and phase shift in a sinusoidal model."
+          ],
+          "exercisePrompt": "Fit a simple sine model from amplitude, midline, and period information.",
+          "problems": [
+            {
+              "id": "trig-identity-1",
+              "prompt": "Complete the identity: sin^2(x) + cos^2(x) = ____.",
+              "hint": "It comes from x^2 + y^2 = 1 on the unit circle.",
+              "validator": {
+                "type": "number",
+                "value": 1,
+                "tolerance": 0
+              },
+              "explanation": "The Pythagorean identity equals 1."
+            },
+            {
+              "id": "trig-amplitude-1",
+              "prompt": "What is the amplitude of y = 4 sin(x)?",
+              "hint": "Amplitude is the absolute value of the vertical scale.",
+              "validator": {
+                "type": "number",
+                "value": 4,
+                "tolerance": 0
+              },
+              "explanation": "The amplitude is 4."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Precalculus 2e",
+              "url": "https://openstax.org/books/precalculus-2e/pages/preface",
+              "type": "textbook",
+              "why": "Detailed trig identities, graphs, and modeling examples."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

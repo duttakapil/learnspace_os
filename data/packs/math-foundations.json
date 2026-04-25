@@ -1,0 +1,475 @@
+{
+  "id": "math-foundations",
+  "title": "Math Foundations",
+  "description": "A compact foundation pack for algebra, proof, calculus, linear algebra, and probability.",
+  "domainId": "math",
+  "domainTitle": "Mathematics",
+  "level": "Foundations",
+  "order": 10,
+  "sourceModel": "Academy-style mastery path inspired by Math Academy's public pedagogy; content uses open resources.",
+  "defaultGoalMinutes": 50,
+  "subjects": [
+    {
+      "id": "algebra",
+      "title": "Algebra",
+      "topics": [
+        {
+          "id": "algebraic-manipulation",
+          "title": "Algebraic manipulation",
+          "summary": "Rearrange equations cleanly, work with exponents, and keep symbolic steps explicit.",
+          "durationMinutes": 25,
+          "difficulty": 1,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Without notes, solve a simple linear equation and narrate every algebraic transformation.",
+            "Write three exponent rules from memory and give one example of each."
+          ],
+          "exercisePrompt": "Solve three short symbolic manipulation problems on paper and check whether every line follows from the previous one.",
+          "problems": [
+            {
+              "id": "algebra-linear-1",
+              "prompt": "Solve 3x + 7 = 22. Enter the value of x.",
+              "hint": "Undo addition first, then division.",
+              "validator": {
+                "type": "number",
+                "value": 5,
+                "tolerance": 0
+              },
+              "explanation": "3x + 7 = 22 gives 3x = 15, so x = 5."
+            },
+            {
+              "id": "algebra-exponents-1",
+              "prompt": "Simplify x^2 * x^5. Use x^n notation.",
+              "hint": "When bases match, multiplication adds exponents.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "x^7",
+                  "x**7"
+                ]
+              },
+              "explanation": "x^2 * x^5 = x^(2 + 5) = x^7."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Precalculus 2e",
+              "url": "https://openstax.org/books/precalculus-2e/pages/preface",
+              "type": "textbook",
+              "why": "Free, structured coverage of core algebra and function foundations."
+            }
+          ]
+        },
+        {
+          "id": "functions-and-notation",
+          "title": "Functions and notation",
+          "summary": "Think of functions as mappings, track domain and range, and translate between symbolic and graphical views.",
+          "durationMinutes": 30,
+          "difficulty": 1,
+          "prerequisites": [
+            "algebraic-manipulation"
+          ],
+          "retrievalPrompts": [
+            "Define a function in your own words and give one example that is not a function.",
+            "Explain domain, codomain, and range without looking anything up."
+          ],
+          "exercisePrompt": "Take two simple formulas, identify their domain and range, and sketch the graph shape from memory.",
+          "problems": [
+            {
+              "id": "functions-evaluate-1",
+              "prompt": "For f(x) = 2x + 3, what is f(4)?",
+              "hint": "Substitute 4 wherever you see x.",
+              "validator": {
+                "type": "number",
+                "value": 11,
+                "tolerance": 0
+              },
+              "explanation": "f(4) = 2 * 4 + 3 = 11."
+            },
+            {
+              "id": "functions-domain-1",
+              "prompt": "For g(x) = 1 / (x - 2), what x-value is excluded from the domain?",
+              "hint": "A denominator cannot be zero.",
+              "validator": {
+                "type": "number",
+                "value": 2,
+                "tolerance": 0
+              },
+              "explanation": "x = 2 makes the denominator zero, so it is excluded."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Precalculus 2e",
+              "url": "https://openstax.org/books/precalculus-2e/pages/preface",
+              "type": "textbook",
+              "why": "Organized around clearly defined learning objectives and worked examples."
+            }
+          ]
+        },
+        {
+          "id": "trigonometric-thinking",
+          "title": "Trigonometric thinking",
+          "summary": "Use the unit circle and function viewpoint rather than isolated triangle tricks.",
+          "durationMinutes": 35,
+          "difficulty": 2,
+          "prerequisites": [
+            "functions-and-notation"
+          ],
+          "retrievalPrompts": [
+            "Reconstruct the unit circle values for common angles from memory.",
+            "Explain why sine and cosine are periodic functions."
+          ],
+          "exercisePrompt": "Sketch sine and cosine over two periods and explain amplitude, phase, and period.",
+          "problems": [
+            {
+              "id": "trig-unit-circle-1",
+              "prompt": "What is sin(pi / 2)?",
+              "hint": "Think of the y-coordinate on the unit circle.",
+              "validator": {
+                "type": "number",
+                "value": 1,
+                "tolerance": 0
+              },
+              "explanation": "At pi / 2, the unit-circle point is (0, 1), so sine is 1."
+            },
+            {
+              "id": "trig-period-1",
+              "prompt": "What is the period of cos(x)? Use pi notation.",
+              "hint": "Cosine repeats after one full turn around the unit circle.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "2pi",
+                  "2 pi",
+                  "2*pi"
+                ]
+              },
+              "explanation": "cos(x) repeats every 2pi radians."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Precalculus 2e",
+              "url": "https://openstax.org/books/precalculus-2e/pages/preface",
+              "type": "textbook",
+              "why": "Covers trigonometry through the unit-circle perspective."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discrete",
+      "title": "Discrete Math",
+      "topics": [
+        {
+          "id": "proof-and-discrete-thinking",
+          "title": "Proof and discrete thinking",
+          "summary": "Practice definitions, implication, contradiction, induction, sets, functions, counting, and basic discrete structures.",
+          "durationMinutes": 35,
+          "difficulty": 2,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "State the difference between proving an implication and proving an equivalence.",
+            "Explain proof by contradiction and proof by induction in your own words."
+          ],
+          "exercisePrompt": "Write one tiny proof directly and one by contradiction. Then inspect each line for hidden assumptions.",
+          "problems": [
+            {
+              "id": "proof-counterexample-1",
+              "prompt": "For an implication P => Q, what must a counterexample show? Mention P and Q.",
+              "hint": "A counterexample makes the premise succeed while the conclusion fails.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "p true",
+                  "q false"
+                ]
+              },
+              "explanation": "A counterexample to P => Q is a case where P is true and Q is false."
+            },
+            {
+              "id": "proof-induction-1",
+              "prompt": "Name the two essential parts of a standard induction proof.",
+              "hint": "One starts the chain; one shows how the chain advances.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "base",
+                  "inductive"
+                ]
+              },
+              "explanation": "A standard induction proof needs a base case and an inductive step."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Mathematics for Computer Science (MIT 6.042)",
+              "url": "https://courses.csail.mit.edu/6.042/pub/mcs.pdf",
+              "type": "course-notes",
+              "why": "A strong foundation for proofs, sets, functions, counting, graphs, and probability."
+            }
+          ]
+        },
+        {
+          "id": "probability-modeling",
+          "title": "Probability modeling",
+          "summary": "Move from counting cases to defining sample spaces, random variables, expectation, and independence.",
+          "durationMinutes": 35,
+          "difficulty": 2,
+          "prerequisites": [
+            "proof-and-discrete-thinking"
+          ],
+          "retrievalPrompts": [
+            "Define independence and conditional probability from memory.",
+            "Explain the difference between an outcome space and a random variable."
+          ],
+          "exercisePrompt": "Solve one counting problem and one conditional probability problem, then explain the sample space explicitly.",
+          "problems": [
+            {
+              "id": "probability-independent-1",
+              "prompt": "If A and B are independent, P(A) = 0.5, and P(B) = 0.2, what is P(A and B)?",
+              "hint": "For independent events, multiply the probabilities.",
+              "validator": {
+                "type": "number",
+                "value": 0.1,
+                "tolerance": 0.0001
+              },
+              "explanation": "Independence gives P(A and B) = P(A)P(B) = 0.5 * 0.2 = 0.1."
+            },
+            {
+              "id": "probability-conditional-1",
+              "prompt": "Complete the formula: P(A | B) = P(A and B) / ____",
+              "hint": "The condition B becomes the denominator.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "p(b)",
+                  "pb",
+                  "probability of b"
+                ]
+              },
+              "explanation": "P(A | B) = P(A and B) / P(B), assuming P(B) is nonzero."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Mathematics for Computer Science (MIT 6.042)",
+              "url": "https://courses.csail.mit.edu/6.042/pub/mcs.pdf",
+              "type": "course-notes",
+              "why": "Includes discrete probability in the same foundation-first style."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calculus",
+      "title": "Calculus",
+      "topics": [
+        {
+          "id": "limits-and-rate-of-change",
+          "title": "Limits and rate of change",
+          "summary": "Treat limits as a way to formalize local behavior and prepare for derivatives.",
+          "durationMinutes": 35,
+          "difficulty": 2,
+          "prerequisites": [
+            "functions-and-notation"
+          ],
+          "retrievalPrompts": [
+            "Describe what a limit is trying to capture without using the textbook wording.",
+            "Explain average versus instantaneous rate of change."
+          ],
+          "exercisePrompt": "Estimate a tangent slope numerically from a table and sketch how the secant line becomes a tangent.",
+          "problems": [
+            {
+              "id": "limits-rate-1",
+              "prompt": "For f(x) = x^2, what is the average rate of change from x = 2 to x = 5?",
+              "hint": "Compute (f(5) - f(2)) / (5 - 2).",
+              "validator": {
+                "type": "number",
+                "value": 7,
+                "tolerance": 0
+              },
+              "explanation": "(25 - 4) / 3 = 21 / 3 = 7."
+            },
+            {
+              "id": "limits-language-1",
+              "prompt": "In one phrase, a derivative captures an instantaneous rate of ____.",
+              "hint": "The usual word is also used for delta.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "change"
+                ]
+              },
+              "explanation": "A derivative captures an instantaneous rate of change."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Calculus Volume 1",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/1-introduction",
+              "type": "textbook",
+              "why": "Starts from function review and builds toward limits and derivatives."
+            }
+          ]
+        },
+        {
+          "id": "derivatives-and-optimization",
+          "title": "Derivatives and optimization",
+          "summary": "Link derivative, slope, local linearity, and optimization problems.",
+          "durationMinutes": 40,
+          "difficulty": 3,
+          "prerequisites": [
+            "limits-and-rate-of-change"
+          ],
+          "retrievalPrompts": [
+            "Define the derivative as a limit of a difference quotient from memory.",
+            "Name two real interpretations of a derivative beyond slope."
+          ],
+          "exercisePrompt": "Differentiate a few basic functions by hand and solve one simple max/min problem with a full explanation.",
+          "problems": [
+            {
+              "id": "derivatives-power-1",
+              "prompt": "Differentiate f(x) = x^3. Use x^n notation.",
+              "hint": "Use the power rule: d/dx x^n = n x^(n - 1).",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "3x^2",
+                  "3*x^2",
+                  "3 x^2"
+                ]
+              },
+              "explanation": "The derivative of x^3 is 3x^2."
+            },
+            {
+              "id": "derivatives-critical-1",
+              "prompt": "At a smooth local maximum or minimum, the derivative is often equal to what number?",
+              "hint": "Think horizontal tangent.",
+              "validator": {
+                "type": "number",
+                "value": 0,
+                "tolerance": 0
+              },
+              "explanation": "A smooth local extremum usually has derivative 0."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Calculus Volume 1, 3.1 Defining the Derivative",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+              "type": "textbook-section",
+              "why": "Clear derivative setup with explicit learning objectives."
+            }
+          ]
+        },
+        {
+          "id": "integrals-and-accumulation",
+          "title": "Integrals and accumulation",
+          "summary": "Understand integration as accumulated change and area, not just anti-derivative symbol pushing.",
+          "durationMinutes": 40,
+          "difficulty": 3,
+          "prerequisites": [
+            "derivatives-and-optimization"
+          ],
+          "retrievalPrompts": [
+            "Explain how Riemann sums lead to the definite integral.",
+            "State the connection between derivative and integral in plain language."
+          ],
+          "exercisePrompt": "Approximate an area with rectangles, then compute the corresponding definite integral and compare.",
+          "problems": [
+            {
+              "id": "integrals-basic-1",
+              "prompt": "Compute the definite integral of x from 0 to 2.",
+              "hint": "The antiderivative is x^2 / 2.",
+              "validator": {
+                "type": "number",
+                "value": 2,
+                "tolerance": 0
+              },
+              "explanation": "The integral is [x^2 / 2] from 0 to 2, which equals 2."
+            },
+            {
+              "id": "integrals-meaning-1",
+              "prompt": "A definite integral represents accumulated ____.",
+              "hint": "Think of total change or area built up over an interval.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "change",
+                  "area"
+                ]
+              },
+              "explanation": "A definite integral can represent accumulated change or signed area."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Calculus Volume 1, Chapter 5",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/5-introduction",
+              "type": "textbook-section",
+              "why": "Frames integration around area, accumulation, and the fundamental theorem."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Linear Algebra",
+      "topics": [
+        {
+          "id": "linear-algebra-vectors",
+          "title": "Vectors, matrices, and systems",
+          "summary": "See linear algebra as structure and transformation, not just row-reduction procedure.",
+          "durationMinutes": 40,
+          "difficulty": 2,
+          "prerequisites": [
+            "algebraic-manipulation"
+          ],
+          "retrievalPrompts": [
+            "Explain what a matrix does geometrically to a vector.",
+            "Name the high-level purpose of elimination, basis, and rank."
+          ],
+          "exercisePrompt": "Solve a small system by elimination and then describe the solution set geometrically.",
+          "problems": [
+            {
+              "id": "linear-system-1",
+              "prompt": "Solve the system x + y = 5 and x - y = 1. Enter x.",
+              "hint": "Add the equations to eliminate y.",
+              "validator": {
+                "type": "number",
+                "value": 3,
+                "tolerance": 0
+              },
+              "explanation": "Adding gives 2x = 6, so x = 3."
+            },
+            {
+              "id": "linear-identity-1",
+              "prompt": "What matrix leaves every vector unchanged?",
+              "hint": "It acts like multiplying by 1.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "identity"
+                ]
+              },
+              "explanation": "The identity matrix leaves every vector unchanged."
+            }
+          ],
+          "resources": [
+            {
+              "title": "MIT 18.06 Linear Algebra",
+              "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/",
+              "type": "course",
+              "why": "A classic structure-first linear algebra course with explicit learning goals."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

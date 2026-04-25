@@ -1,0 +1,166 @@
+{
+  "id": "cs-data-distributed-systems",
+  "title": "Data and Distributed Systems",
+  "description": "Databases, transactions, storage, replication, consistency, consensus, and failure-oriented design.",
+  "domainId": "computer-science",
+  "domainTitle": "Computer Science",
+  "level": "Advanced",
+  "order": 40,
+  "sourceModel": "Derived from Teach Yourself Computer Science and open database/distributed systems courses.",
+  "defaultGoalMinutes": 70,
+  "subjects": [
+    {
+      "id": "data-systems",
+      "title": "Data Systems",
+      "topics": [
+        {
+          "id": "relational-model-querying",
+          "title": "Relational model and querying",
+          "summary": "Think in relations, keys, joins, constraints, relational algebra, and SQL query meaning.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Explain why a relation is not just a spreadsheet.",
+            "Describe the meaning of a join in terms of matching rows."
+          ],
+          "exercisePrompt": "Write a SQL query with a join, then explain it as relational operations.",
+          "problems": [
+            {
+              "id": "relational-key-1",
+              "prompt": "What kind of key uniquely identifies a row in a table?",
+              "hint": "It is the primary one.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "primary"
+                ]
+              },
+              "explanation": "A primary key uniquely identifies a row."
+            },
+            {
+              "id": "relational-join-1",
+              "prompt": "A join combines rows from tables based on matching ____.",
+              "hint": "Usually columns or predicates.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "columns",
+                  "keys",
+                  "values"
+                ]
+              },
+              "explanation": "A join combines rows using matching columns, keys, or predicate values."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Berkeley CS186",
+              "url": "https://cs186berkeley.net/",
+              "type": "course",
+              "why": "Current database systems course with notes and assignments."
+            }
+          ]
+        },
+        {
+          "id": "transactions-and-recovery",
+          "title": "Transactions and recovery",
+          "summary": "Understand ACID, isolation, serializability, logging, crashes, and recovery guarantees.",
+          "durationMinutes": 50,
+          "difficulty": 4,
+          "prerequisites": [
+            "relational-model-querying"
+          ],
+          "retrievalPrompts": [
+            "Explain atomicity and durability under crash failure.",
+            "Describe why isolation levels are tradeoffs."
+          ],
+          "exercisePrompt": "Analyze an interleaving of two transactions for serializability and anomalies.",
+          "problems": [
+            {
+              "id": "transactions-acid-1",
+              "prompt": "Which ACID property says committed data survives crashes?",
+              "hint": "It starts with d.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "durability"
+                ]
+              },
+              "explanation": "Durability says committed data survives crashes."
+            },
+            {
+              "id": "transactions-atomicity-1",
+              "prompt": "Atomicity means all-or-____.",
+              "hint": "A transaction should not half-commit.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "nothing"
+                ]
+              },
+              "explanation": "Atomicity means all-or-nothing."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Berkeley CS186",
+              "url": "https://cs186berkeley.net/",
+              "type": "course",
+              "why": "Covers transactions, recovery, and query processing."
+            }
+          ]
+        },
+        {
+          "id": "replication-consensus",
+          "title": "Replication and consensus",
+          "summary": "Reason about replicated state, failures, leader election, quorum, consensus, and consistency.",
+          "durationMinutes": 55,
+          "difficulty": 5,
+          "prerequisites": [
+            "transactions-and-recovery"
+          ],
+          "retrievalPrompts": [
+            "Explain why replication creates consistency problems.",
+            "Describe what consensus solves in one sentence."
+          ],
+          "exercisePrompt": "Trace a replicated write through leader, log entry, quorum, commit, and client response.",
+          "problems": [
+            {
+              "id": "consensus-goal-1",
+              "prompt": "Consensus lets nodes agree on one ____ despite failures.",
+              "hint": "The generic term is value.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "value"
+                ]
+              },
+              "explanation": "Consensus lets nodes agree on one value despite failures."
+            },
+            {
+              "id": "replication-quorum-1",
+              "prompt": "A majority of replicas is often called a ____.",
+              "hint": "Used in voting protocols.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "quorum"
+                ]
+              },
+              "explanation": "A majority set is a quorum."
+            }
+          ],
+          "resources": [
+            {
+              "title": "MIT 6.5840 Distributed Systems",
+              "url": "https://pdos.csail.mit.edu/6.824/",
+              "type": "course",
+              "why": "Official distributed systems course with labs, readings, and exams."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "id": "teach-yourself-cs-core",
+  "title": "Teach Yourself CS Core",
+  "description": "A compact self-study pack modeled on the core subjects from Teach Yourself Computer Science.",
+  "domainId": "computer-science",
+  "domainTitle": "Computer Science",
+  "level": "Core",
+  "order": 10,
+  "sourceModel": "Derived from the Teach Yourself Computer Science subject map and open course resources.",
+  "defaultGoalMinutes": 60,
+  "subjects": [
+    {
+      "id": "programming",
+      "title": "Programming",
+      "topics": [
+        {
+          "id": "programming-paradigms",
+          "title": "Programming paradigms and abstraction",
+          "summary": "Use programming study to sharpen recursion, abstraction, higher-order functions, and mental models of computation.",
+          "durationMinutes": 40,
+          "difficulty": 2,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Explain recursion, iteration, and higher-order functions from memory.",
+            "Describe the substitution model or an equivalent execution model in your own words."
+          ],
+          "exercisePrompt": "Solve one small recursion problem, then rewrite or compare it to an iterative process.",
+          "problems": [
+            {
+              "id": "programming-recursion-1",
+              "prompt": "In recursion, what must stop the function from calling itself forever?",
+              "hint": "It is the case that returns without another recursive call.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "base"
+                ]
+              },
+              "explanation": "A base case stops recursive calls from continuing forever."
+            },
+            {
+              "id": "programming-hof-1",
+              "prompt": "What do we call a function that takes another function as an argument or returns one?",
+              "hint": "The phrase starts with higher.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "higher",
+                  "function"
+                ]
+              },
+              "explanation": "That is a higher-order function."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Curated guidance for what to study and why."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "Systems",
+      "topics": [
+        {
+          "id": "computer-architecture",
+          "title": "Computer architecture",
+          "summary": "Build a mental model of the machine so software abstractions stop feeling magical.",
+          "durationMinutes": 45,
+          "difficulty": 2,
+          "prerequisites": [
+            "programming-paradigms"
+          ],
+          "retrievalPrompts": [
+            "Sketch the path from source code to machine execution.",
+            "Explain CPU, memory, and instruction execution at a high level."
+          ],
+          "exercisePrompt": "Trace one tiny program from source to machine-level effects, including data movement and control flow.",
+          "problems": [
+            {
+              "id": "architecture-roles-1",
+              "prompt": "Name the component that executes instructions fetched from memory.",
+              "hint": "It is the central processing unit.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "cpu",
+                  "processor",
+                  "central processing unit"
+                ]
+              },
+              "explanation": "The CPU, or processor, executes instructions."
+            },
+            {
+              "id": "architecture-memory-1",
+              "prompt": "Instructions and data are both represented as what inside the machine?",
+              "hint": "At the lowest level, the machine stores patterns of two possible values.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "bits"
+                ]
+              },
+              "explanation": "Instructions and data are both represented as bits."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Maps architecture study to high-value resources."
+            },
+            {
+              "title": "Nand to Tetris",
+              "url": "https://www.nand2tetris.org/",
+              "type": "course",
+              "why": "Builds a computer from first principles."
+            }
+          ]
+        },
+        {
+          "id": "operating-systems",
+          "title": "Operating systems",
+          "summary": "Understand virtualization, concurrency, persistence, and the mechanics underneath the process abstraction.",
+          "durationMinutes": 50,
+          "difficulty": 3,
+          "prerequisites": [
+            "computer-architecture",
+            "algorithms-and-data-structures"
+          ],
+          "retrievalPrompts": [
+            "Explain what an operating system virtualizes.",
+            "Define process, thread, address space, and file system in your own words."
+          ],
+          "exercisePrompt": "Trace what happens when a process is created, scheduled, blocks on I/O, and resumes.",
+          "problems": [
+            {
+              "id": "os-virtualization-1",
+              "prompt": "An OS gives each running program the illusion of its own CPU and memory. What is this general technique called?",
+              "hint": "OSTEP organizes much of OS study around this word.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "virtualization"
+                ]
+              },
+              "explanation": "The OS virtualizes physical resources such as CPU and memory."
+            },
+            {
+              "id": "os-address-space-1",
+              "prompt": "What is the per-process view of memory called?",
+              "hint": "It is an address ____.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "address space"
+                ]
+              },
+              "explanation": "A process runs inside an address space."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Defines the operating systems portion of the curriculum."
+            },
+            {
+              "title": "Operating Systems: Three Easy Pieces",
+              "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+              "type": "textbook",
+              "why": "Free online operating systems book organized around virtualization, concurrency, and persistence."
+            }
+          ]
+        },
+        {
+          "id": "networking",
+          "title": "Computer networking",
+          "summary": "Learn the layered structure of networks and how reliable communication emerges from unreliable components.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [
+            "operating-systems"
+          ],
+          "retrievalPrompts": [
+            "Explain layering, routing, and transport reliability from memory.",
+            "Describe the difference between IP, TCP, and HTTP."
+          ],
+          "exercisePrompt": "Trace a browser request through DNS, TCP, HTTP, and the server response path.",
+          "problems": [
+            {
+              "id": "networking-transport-1",
+              "prompt": "Which transport protocol provides reliable byte-stream delivery for HTTP/1.1 and HTTP/2?",
+              "hint": "It performs retransmission and ordering.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "tcp",
+                  "transmission control protocol"
+                ]
+              },
+              "explanation": "TCP provides reliable ordered byte-stream delivery."
+            },
+            {
+              "id": "networking-dns-1",
+              "prompt": "What system translates a domain name into an IP address?",
+              "hint": "It is often described as the internet's naming system.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "dns",
+                  "domain name system"
+                ]
+              },
+              "explanation": "DNS maps names such as example.com to IP addresses."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Includes networking in the recommended subject order."
+            },
+            {
+              "title": "Stanford CS144",
+              "url": "https://www.scs.stanford.edu/09au-cs144/",
+              "type": "course",
+              "why": "A concrete networking course with labs and lecture notes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theory",
+      "title": "Theory",
+      "topics": [
+        {
+          "id": "math-for-cs",
+          "title": "Math for CS",
+          "summary": "Build proof fluency and discrete mathematical structure for algorithms, systems, and theory.",
+          "durationMinutes": 45,
+          "difficulty": 2,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Explain induction, counting, and graph reasoning in your own words.",
+            "List the discrete math ideas that show up constantly in computer science."
+          ],
+          "exercisePrompt": "Write one proof and solve one counting or graph problem without looking at examples first.",
+          "problems": [
+            {
+              "id": "mathcs-induction-1",
+              "prompt": "What proof technique proves a base case and then proves n => n + 1?",
+              "hint": "It is the standard ladder-like proof method over natural numbers.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "induction"
+                ]
+              },
+              "explanation": "That method is mathematical induction."
+            },
+            {
+              "id": "mathcs-graph-1",
+              "prompt": "In graph theory, what do we call a connection between two vertices?",
+              "hint": "It is not a node; it connects nodes.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "edge"
+                ]
+              },
+              "explanation": "A connection between two vertices is an edge."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Explains why discrete math is foundational for CS."
+            },
+            {
+              "title": "Mathematics for Computer Science (MIT 6.042)",
+              "url": "https://courses.csail.mit.edu/6.042/pub/mcs.pdf",
+              "type": "course-notes",
+              "why": "Free notes covering proofs, sets, functions, graphs, counting, and probability."
+            }
+          ]
+        },
+        {
+          "id": "algorithms-and-data-structures",
+          "title": "Algorithms and data structures",
+          "summary": "Learn common structures, complexity tradeoffs, and deliberate problem-solving habits.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [
+            "programming-paradigms",
+            "math-for-cs"
+          ],
+          "retrievalPrompts": [
+            "State the operational differences between arrays, linked lists, stacks, queues, trees, heaps, and graphs.",
+            "Explain time complexity and why asymptotic thinking matters."
+          ],
+          "exercisePrompt": "Solve one algorithm problem, then explain why your chosen structure and complexity are appropriate.",
+          "problems": [
+            {
+              "id": "algorithms-binary-search-1",
+              "prompt": "What is the time complexity of binary search over a sorted array? Use Big-O notation.",
+              "hint": "Each step halves the remaining search space.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "o(log n)",
+                  "log n",
+                  "O(log n)"
+                ]
+              },
+              "explanation": "Binary search runs in O(log n) time."
+            },
+            {
+              "id": "algorithms-stack-1",
+              "prompt": "Which data structure is LIFO: stack or queue?",
+              "hint": "Last in, first out.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "stack"
+                ]
+              },
+              "explanation": "A stack is last-in, first-out."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Curated starting points for algorithms and practice."
+            }
+          ]
+        },
+        {
+          "id": "languages-and-compilers",
+          "title": "Languages and compilers",
+          "summary": "Understand parsing, interpretation, compilation, runtime structure, and language design tradeoffs.",
+          "durationMinutes": 50,
+          "difficulty": 3,
+          "prerequisites": [
+            "programming-paradigms",
+            "math-for-cs"
+          ],
+          "retrievalPrompts": [
+            "Name the main stages from source text to execution.",
+            "Explain lexical scope, closures, and bytecode in plain language."
+          ],
+          "exercisePrompt": "Implement or trace one tiny parser or interpreter feature and describe the runtime consequences.",
+          "problems": [
+            {
+              "id": "languages-lexer-1",
+              "prompt": "What compiler phase turns source text into tokens?",
+              "hint": "It is also called scanning.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "lex"
+                ]
+              },
+              "explanation": "Lexing, or scanning, turns source text into tokens."
+            },
+            {
+              "id": "languages-closure-1",
+              "prompt": "What do we call a function bundled with its captured environment?",
+              "hint": "It lets a function remember variables from an outer scope.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "closure"
+                ]
+              },
+              "explanation": "A closure is a function plus its captured environment."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Places compilers in the broader CS path."
+            },
+            {
+              "title": "Crafting Interpreters",
+              "url": "https://craftinginterpreters.com/index.html",
+              "type": "book",
+              "why": "A project-oriented path through interpreters, semantics, bytecode, and garbage collection."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data Systems",
+      "topics": [
+        {
+          "id": "databases",
+          "title": "Databases",
+          "summary": "Study relational thinking, storage, indexing, query processing, transactions, and recovery.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [
+            "algorithms-and-data-structures"
+          ],
+          "retrievalPrompts": [
+            "Explain the difference between a logical data model and physical storage layout.",
+            "Describe indexing, query planning, and transactions from memory."
+          ],
+          "exercisePrompt": "Take one query and reason through how a database might plan and execute it.",
+          "problems": [
+            {
+              "id": "databases-index-1",
+              "prompt": "What database structure speeds lookup by maintaining an auxiliary search structure over table data?",
+              "hint": "It is often implemented with a B-tree or hash table.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "index"
+                ]
+              },
+              "explanation": "An index accelerates lookup by maintaining a search structure."
+            },
+            {
+              "id": "databases-acid-1",
+              "prompt": "What transaction property means all changes happen or none happen?",
+              "hint": "It is the A in ACID.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "atomic"
+                ]
+              },
+              "explanation": "Atomicity means a transaction commits all changes or none."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Curated database recommendations."
+            },
+            {
+              "title": "Berkeley CS186",
+              "url": "https://cs186berkeley.net/",
+              "type": "course",
+              "why": "Current official course site for database systems."
+            }
+          ]
+        },
+        {
+          "id": "distributed-systems",
+          "title": "Distributed systems",
+          "summary": "Study replication, fault tolerance, consensus, and consistency through case studies and implementation work.",
+          "durationMinutes": 55,
+          "difficulty": 4,
+          "prerequisites": [
+            "operating-systems",
+            "networking",
+            "databases"
+          ],
+          "retrievalPrompts": [
+            "Explain replication, consensus, and consistency tradeoffs from memory.",
+            "Describe why distributed systems fail in ways single-machine systems do not."
+          ],
+          "exercisePrompt": "Trace a replicated key-value write and name the failure modes and coordination steps involved.",
+          "problems": [
+            {
+              "id": "distributed-consensus-1",
+              "prompt": "What class of protocol helps replicas agree on one value despite failures?",
+              "hint": "Raft and Paxos are examples.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "consensus"
+                ]
+              },
+              "explanation": "Consensus protocols help replicas agree despite failures."
+            },
+            {
+              "id": "distributed-replication-1",
+              "prompt": "Keeping copies of data on multiple machines is called what?",
+              "hint": "It improves availability and fault tolerance.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "replication"
+                ]
+              },
+              "explanation": "Replication keeps copies of data across multiple machines."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Places distributed systems at the end of the core path."
+            },
+            {
+              "title": "MIT 6.5840 Distributed Systems",
+              "url": "https://pdos.csail.mit.edu/6.824/",
+              "type": "course",
+              "why": "Official course page with lectures, readings, labs, and exams."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "math-linear-algebra-core",
+  "title": "Linear Algebra Core",
+  "description": "Vectors, matrices, subspaces, eigenvectors, and linear transformations as a problem-solving toolkit.",
+  "domainId": "math",
+  "domainTitle": "Mathematics",
+  "level": "Advanced Foundations",
+  "order": 40,
+  "sourceModel": "Academy-style mastery path inspired by Math Academy's public pedagogy; content uses open resources.",
+  "defaultGoalMinutes": 60,
+  "subjects": [
+    {
+      "id": "linear-structure",
+      "title": "Linear Structure",
+      "topics": [
+        {
+          "id": "vectors-subspaces-bases",
+          "title": "Vectors, subspaces, and bases",
+          "summary": "Recognize spans, independence, bases, and dimension as the language of linear structure.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Explain span and linear independence without using a formula first.",
+            "Describe why a basis is both spanning and nonredundant."
+          ],
+          "exercisePrompt": "Given three vectors in R2, determine whether they can be a basis and justify structurally.",
+          "problems": [
+            {
+              "id": "basis-r2-1",
+              "prompt": "How many vectors are in any basis of R2?",
+              "hint": "The number equals the dimension.",
+              "validator": {
+                "type": "number",
+                "value": 2,
+                "tolerance": 0
+              },
+              "explanation": "Every basis of R2 has 2 vectors."
+            },
+            {
+              "id": "independence-extra-1",
+              "prompt": "Can three vectors in R2 be linearly independent? Answer yes or no.",
+              "hint": "There are more vectors than dimensions.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "no"
+                ]
+              },
+              "explanation": "Three vectors in R2 must be linearly dependent."
+            }
+          ],
+          "resources": [
+            {
+              "title": "MIT 18.06 Linear Algebra",
+              "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/",
+              "type": "course",
+              "why": "Classic structure-first linear algebra course."
+            }
+          ]
+        },
+        {
+          "id": "matrix-transformations",
+          "title": "Matrix transformations",
+          "summary": "Read matrices as linear maps that rotate, scale, shear, project, and change coordinates.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [
+            "vectors-subspaces-bases"
+          ],
+          "retrievalPrompts": [
+            "Explain why a matrix is determined by where it sends basis vectors.",
+            "Describe the geometric meaning of determinant sign and magnitude."
+          ],
+          "exercisePrompt": "Apply a 2x2 matrix to basis vectors and sketch the transformed unit square.",
+          "problems": [
+            {
+              "id": "matrix-identity-1",
+              "prompt": "What 2x2 matrix leaves (x,y) unchanged? Name it.",
+              "hint": "It is the matrix version of multiplying by 1.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "identity"
+                ]
+              },
+              "explanation": "The identity matrix leaves every vector unchanged."
+            },
+            {
+              "id": "det-scale-1",
+              "prompt": "A 2x2 determinant's absolute value tells how areas are ____.",
+              "hint": "Think scaling factor.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "scaled"
+                ]
+              },
+              "explanation": "The absolute determinant gives the area scaling factor."
+            }
+          ],
+          "resources": [
+            {
+              "title": "MIT 18.06 Linear Algebra",
+              "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/",
+              "type": "course",
+              "why": "Develops matrices as transformations and systems."
+            }
+          ]
+        },
+        {
+          "id": "eigenvectors-and-diagonalization",
+          "title": "Eigenvectors and diagonalization",
+          "summary": "Understand eigenvectors as directions preserved by a transformation and diagonalization as a simplifying coordinate system.",
+          "durationMinutes": 50,
+          "difficulty": 4,
+          "prerequisites": [
+            "matrix-transformations"
+          ],
+          "retrievalPrompts": [
+            "Explain what Av = lambda v means geometrically.",
+            "Describe why diagonal matrices are computationally easy."
+          ],
+          "exercisePrompt": "Find eigenvalues of a 2x2 diagonal matrix, then explain why they are visible immediately.",
+          "problems": [
+            {
+              "id": "eigen-diagonal-1",
+              "prompt": "For diagonal matrix diag(3,5), name one eigenvalue.",
+              "hint": "The diagonal entries are eigenvalues.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "3",
+                  "5"
+                ]
+              },
+              "explanation": "The eigenvalues are 3 and 5."
+            },
+            {
+              "id": "eigen-direction-1",
+              "prompt": "An eigenvector changes length but not ____ under a linear transformation.",
+              "hint": "It keeps pointing along the same line.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "direction"
+                ]
+              },
+              "explanation": "An eigenvector keeps its direction, up to sign."
+            }
+          ],
+          "resources": [
+            {
+              "title": "MIT 18.06 Linear Algebra",
+              "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/",
+              "type": "course",
+              "why": "Strong conceptual and computational treatment of eigenvectors."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

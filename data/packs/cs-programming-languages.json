@@ -1,0 +1,171 @@
+{
+  "id": "cs-programming-languages",
+  "title": "Programming Languages and Compilers",
+  "description": "A build-oriented path through interpreters, parsing, semantics, bytecode, and runtime systems.",
+  "domainId": "computer-science",
+  "domainTitle": "Computer Science",
+  "level": "Intermediate",
+  "order": 20,
+  "sourceModel": "Derived from Teach Yourself Computer Science and open compiler/interpreter resources.",
+  "defaultGoalMinutes": 60,
+  "subjects": [
+    {
+      "id": "languages",
+      "title": "Languages",
+      "topics": [
+        {
+          "id": "syntax-and-parsing",
+          "title": "Syntax and parsing",
+          "summary": "Turn text into structure using tokens, grammars, parse trees, and recursive descent.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Explain the difference between lexing and parsing.",
+            "Describe what a grammar does for a programming language."
+          ],
+          "exercisePrompt": "Write a tiny parser for arithmetic expressions with numbers, plus, and parentheses.",
+          "problems": [
+            {
+              "id": "parsing-lexer-1",
+              "prompt": "Which stage usually turns source characters into tokens?",
+              "hint": "It is also called scanning.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "lex"
+                ]
+              },
+              "explanation": "Lexing, or scanning, turns characters into tokens."
+            },
+            {
+              "id": "parsing-ast-1",
+              "prompt": "What tree structure commonly represents parsed source code? Use the abbreviation.",
+              "hint": "Abstract syntax tree.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "ast"
+                ]
+              },
+              "explanation": "An AST represents parsed program structure."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Crafting Interpreters",
+              "url": "https://craftinginterpreters.com/index.html",
+              "type": "book",
+              "why": "Project-based interpreter book with parsing, bytecode, and runtimes."
+            },
+            {
+              "title": "Teach Yourself Computer Science",
+              "url": "https://teachyourselfcs.com/",
+              "type": "guide",
+              "why": "Curates programming languages and compilers study."
+            }
+          ]
+        },
+        {
+          "id": "evaluation-and-scope",
+          "title": "Evaluation and scope",
+          "summary": "Understand environments, closures, lexical scope, dynamic scope, and evaluation strategies.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [
+            "syntax-and-parsing"
+          ],
+          "retrievalPrompts": [
+            "Explain lexical scope with a closure example.",
+            "Describe environment lookup during function calls."
+          ],
+          "exercisePrompt": "Trace a small nested-function program and draw the environment chain.",
+          "problems": [
+            {
+              "id": "scope-lexical-1",
+              "prompt": "Which scope rule resolves names by where functions are written, not where they are called?",
+              "hint": "Most modern languages use this rule.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "lexical"
+                ]
+              },
+              "explanation": "Lexical scope resolves names by source structure."
+            },
+            {
+              "id": "closure-env-1",
+              "prompt": "A closure is a function plus its captured ____.",
+              "hint": "It stores surrounding bindings.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "environment",
+                  "env"
+                ]
+              },
+              "explanation": "A closure is a function plus its captured environment."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Crafting Interpreters",
+              "url": "https://craftinginterpreters.com/index.html",
+              "type": "book",
+              "why": "Builds an interpreter while explaining environments and closures."
+            }
+          ]
+        },
+        {
+          "id": "bytecode-and-runtime",
+          "title": "Bytecode and runtime",
+          "summary": "Build intuition for bytecode, virtual machines, stack machines, garbage collection, and runtime representation.",
+          "durationMinutes": 50,
+          "difficulty": 4,
+          "prerequisites": [
+            "evaluation-and-scope"
+          ],
+          "retrievalPrompts": [
+            "Explain why a VM might use bytecode instead of directly walking an AST.",
+            "Describe the stack effect of a simple add instruction."
+          ],
+          "exercisePrompt": "Design three bytecode instructions and trace a tiny expression through the VM stack.",
+          "problems": [
+            {
+              "id": "bytecode-vm-1",
+              "prompt": "Bytecode is usually executed by what kind of machine implemented in software?",
+              "hint": "It is virtual.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "virtual"
+                ]
+              },
+              "explanation": "Bytecode is commonly executed by a virtual machine."
+            },
+            {
+              "id": "runtime-gc-1",
+              "prompt": "What runtime service reclaims unreachable heap memory?",
+              "hint": "Often abbreviated GC.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "garbage"
+                ]
+              },
+              "explanation": "Garbage collection reclaims unreachable heap memory."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Crafting Interpreters",
+              "url": "https://craftinginterpreters.com/index.html",
+              "type": "book",
+              "why": "Hands-on bytecode VM and runtime implementation."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

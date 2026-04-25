@@ -1,0 +1,163 @@
+{
+  "id": "math-calculus-core",
+  "title": "Calculus Core",
+  "description": "Limits, derivatives, integrals, and series through problem solving and conceptual retrieval.",
+  "domainId": "math",
+  "domainTitle": "Mathematics",
+  "level": "Advanced Foundations",
+  "order": 30,
+  "sourceModel": "Academy-style mastery path inspired by Math Academy's public pedagogy; content uses open resources.",
+  "defaultGoalMinutes": 60,
+  "subjects": [
+    {
+      "id": "single-variable-calculus",
+      "title": "Single Variable Calculus",
+      "topics": [
+        {
+          "id": "limits-continuity",
+          "title": "Limits and continuity",
+          "summary": "Use limits to reason about local behavior, continuity, and asymptotes.",
+          "durationMinutes": 40,
+          "difficulty": 3,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Explain a one-sided limit and why it can differ from a two-sided limit.",
+            "State what continuity requires at a point."
+          ],
+          "exercisePrompt": "Analyze a piecewise function for limits and continuity at a boundary.",
+          "problems": [
+            {
+              "id": "limits-basic-1",
+              "prompt": "Compute lim x->2 of (x^2 - 4)/(x - 2).",
+              "hint": "Factor the numerator before substituting.",
+              "validator": {
+                "type": "number",
+                "value": 4,
+                "tolerance": 0
+              },
+              "explanation": "(x^2 - 4)/(x - 2) = x + 2 for x != 2, so the limit is 4."
+            },
+            {
+              "id": "continuity-1",
+              "prompt": "For continuity at x = a, the function value must equal the ____.",
+              "hint": "It is the value approached by nearby inputs.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "limit"
+                ]
+              },
+              "explanation": "Continuity requires f(a) to equal the limit as x approaches a."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Calculus Volume 1",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/1-introduction",
+              "type": "textbook",
+              "why": "Open, structured single-variable calculus text."
+            }
+          ]
+        },
+        {
+          "id": "derivative-applications",
+          "title": "Derivative applications",
+          "summary": "Use derivatives for approximation, related rates, optimization, and curve sketching.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [
+            "limits-continuity"
+          ],
+          "retrievalPrompts": [
+            "Explain how local linear approximation uses the derivative.",
+            "Describe the workflow for an optimization problem."
+          ],
+          "exercisePrompt": "Solve one optimization problem with a diagram, objective, constraint, derivative, and interpretation.",
+          "problems": [
+            {
+              "id": "derivative-slope-1",
+              "prompt": "For f(x) = x^2, what is f'(3)?",
+              "hint": "The derivative is 2x.",
+              "validator": {
+                "type": "number",
+                "value": 6,
+                "tolerance": 0
+              },
+              "explanation": "f'(x) = 2x, so f'(3) = 6."
+            },
+            {
+              "id": "optimization-critical-1",
+              "prompt": "A smooth interior maximum usually occurs where f'(x) = ____.",
+              "hint": "The tangent is horizontal.",
+              "validator": {
+                "type": "number",
+                "value": 0,
+                "tolerance": 0
+              },
+              "explanation": "At a smooth interior extremum, f'(x) is usually 0."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Calculus Volume 1, Derivatives",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/3-introduction",
+              "type": "textbook-section",
+              "why": "Covers derivatives and core applications."
+            }
+          ]
+        },
+        {
+          "id": "integral-techniques",
+          "title": "Integral techniques",
+          "summary": "Connect accumulation with antiderivatives and use substitution and integration by parts.",
+          "durationMinutes": 45,
+          "difficulty": 4,
+          "prerequisites": [
+            "derivative-applications"
+          ],
+          "retrievalPrompts": [
+            "Explain the substitution rule as reverse chain rule.",
+            "Explain integration by parts as reverse product rule."
+          ],
+          "exercisePrompt": "Solve one substitution integral and one integration-by-parts integral, then name the hidden derivative pattern.",
+          "problems": [
+            {
+              "id": "integral-substitution-1",
+              "prompt": "Compute the integral of 2x cos(x^2) dx. Enter one antiderivative.",
+              "hint": "Let u = x^2.",
+              "validator": {
+                "type": "keywords",
+                "all": [
+                  "sin",
+                  "x^2"
+                ]
+              },
+              "explanation": "With u = x^2, du = 2x dx, so an antiderivative is sin(x^2) + C."
+            },
+            {
+              "id": "integral-area-1",
+              "prompt": "The integral of velocity over time gives change in ____.",
+              "hint": "Velocity is rate of change of position.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "position",
+                  "displacement"
+                ]
+              },
+              "explanation": "Integrating velocity gives displacement, or change in position."
+            }
+          ],
+          "resources": [
+            {
+              "title": "OpenStax Calculus Volume 1, Integration",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/5-introduction",
+              "type": "textbook-section",
+              "why": "Good open coverage of accumulation and integration."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

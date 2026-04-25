@@ -1,0 +1,162 @@
+{
+  "id": "math-proof-probability",
+  "title": "Proof, Counting, and Probability",
+  "description": "Discrete mathematics for rigorous thinking, algorithms, probability, and mathematical maturity.",
+  "domainId": "math",
+  "domainTitle": "Mathematics",
+  "level": "Bridge to Advanced",
+  "order": 50,
+  "sourceModel": "Academy-style mastery path inspired by Math Academy's public pedagogy; content uses open resources.",
+  "defaultGoalMinutes": 60,
+  "subjects": [
+    {
+      "id": "proof-probability",
+      "title": "Proof and Probability",
+      "topics": [
+        {
+          "id": "proof-methods",
+          "title": "Proof methods",
+          "summary": "Practice direct proof, contradiction, contrapositive, induction, and proof repair.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [],
+          "retrievalPrompts": [
+            "Compare direct proof, contrapositive, and contradiction.",
+            "Explain why induction needs both a base case and a step."
+          ],
+          "exercisePrompt": "Write a proof, then deliberately look for a missing quantifier or hidden assumption.",
+          "problems": [
+            {
+              "id": "proof-contrapositive-1",
+              "prompt": "The contrapositive of P => Q is not Q => not P. True or false?",
+              "hint": "Negate both sides and reverse direction.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "true"
+                ]
+              },
+              "explanation": "The contrapositive is not Q => not P, and it is logically equivalent to P => Q."
+            },
+            {
+              "id": "proof-quantifier-1",
+              "prompt": "A single counterexample disproves a universal statement. Answer yes or no.",
+              "hint": "Universal means every case must work.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "yes"
+                ]
+              },
+              "explanation": "One counterexample is enough to disprove a universal claim."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Mathematics for Computer Science (MIT 6.042)",
+              "url": "https://courses.csail.mit.edu/6.042/pub/mcs.pdf",
+              "type": "course-notes",
+              "why": "Free, rigorous notes for proofs, counting, graphs, and probability."
+            }
+          ]
+        },
+        {
+          "id": "counting-and-combinatorics",
+          "title": "Counting and combinatorics",
+          "summary": "Choose counting strategies deliberately: product rule, inclusion-exclusion, permutations, combinations, and recurrence.",
+          "durationMinutes": 45,
+          "difficulty": 3,
+          "prerequisites": [
+            "proof-methods"
+          ],
+          "retrievalPrompts": [
+            "Explain when order matters and when it does not.",
+            "State the idea of inclusion-exclusion in plain language."
+          ],
+          "exercisePrompt": "Solve one count in two ways and check that both answers agree.",
+          "problems": [
+            {
+              "id": "combination-choose-1",
+              "prompt": "How many ways are there to choose 2 items from 5?",
+              "hint": "Use 5 choose 2.",
+              "validator": {
+                "type": "number",
+                "value": 10,
+                "tolerance": 0
+              },
+              "explanation": "5 choose 2 = 10."
+            },
+            {
+              "id": "counting-order-1",
+              "prompt": "For permutations, does order matter? Answer yes or no.",
+              "hint": "Permutation means arrangement.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "yes"
+                ]
+              },
+              "explanation": "Order matters for permutations."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Mathematics for Computer Science (MIT 6.042)",
+              "url": "https://courses.csail.mit.edu/6.042/pub/mcs.pdf",
+              "type": "course-notes",
+              "why": "Strong combinatorics and discrete probability sequence."
+            }
+          ]
+        },
+        {
+          "id": "random-variables-expectation",
+          "title": "Random variables and expectation",
+          "summary": "Model uncertainty with random variables, distributions, expectation, variance, and conditioning.",
+          "durationMinutes": 50,
+          "difficulty": 4,
+          "prerequisites": [
+            "counting-and-combinatorics"
+          ],
+          "retrievalPrompts": [
+            "Explain the difference between an outcome and a random variable.",
+            "State linearity of expectation and why independence is not required."
+          ],
+          "exercisePrompt": "Define a random variable for a small experiment and compute its expectation from first principles.",
+          "problems": [
+            {
+              "id": "expectation-die-1",
+              "prompt": "What is the expected value of a fair six-sided die?",
+              "hint": "Average the values 1 through 6.",
+              "validator": {
+                "type": "number",
+                "value": 3.5,
+                "tolerance": 0
+              },
+              "explanation": "(1 + 2 + 3 + 4 + 5 + 6) / 6 = 3.5."
+            },
+            {
+              "id": "linearity-expectation-1",
+              "prompt": "Linearity of expectation requires independence. True or false?",
+              "hint": "This is one of the useful surprises of expectation.",
+              "validator": {
+                "type": "exact",
+                "values": [
+                  "false"
+                ]
+              },
+              "explanation": "Linearity of expectation does not require independence."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Mathematics for Computer Science (MIT 6.042)",
+              "url": "https://courses.csail.mit.edu/6.042/pub/mcs.pdf",
+              "type": "course-notes",
+              "why": "Covers discrete probability with proof-based grounding."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
